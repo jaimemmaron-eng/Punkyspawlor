@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Punky's Pawlor | Dog Grooming Studio in Annandale, NJ</title>
+<meta name="description" content="Punky's Pawlor is a dog grooming studio in Annandale, NJ offering bath and brush, mini grooms, express grooms and full grooms, with tailored care for special-needs dogs.">
+<link rel="icon" href="images/icon.png">
+<meta property="og:title" content="Punky's Pawlor Grooming Studio">
+<meta property="og:image" content="https://punkyspawlor.com/images/logo.png">
+<meta property="og:url" content="https://punkyspawlor.com/">
+<link rel="canonical" href="https://punkyspawlor.com/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "PetGrooming",
+  "name": "Punky's Pawlor Grooming & Pet Studio",
+  "url": "https://punkyspawlor.com/",
+  "telephone": "+1-908-229-2639",
+  "email": "punkyspawlor@gmail.com",
+  "image": "https://punkyspawlor.com/images/logo.png",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "408 Cokesbury Rd.",
+    "addressLocality": "Annandale",
+    "addressRegion": "NJ",
+    "postalCode": "08801",
+    "addressCountry": "US"
+  },
+  "areaServed": "Hunterdon County, NJ",
+  "priceRange": "$40-$190",
+  "sameAs": [
+    "https://www.instagram.com/punkyspawlor",
+    "https://www.facebook.com/share/dNPnJzsy8hrxKT1u/"
+  ]
+}
+</script>
+<style>
+  :root {
+    --ink: #2b2230;
+    --muted: #6b6070;
+    --accent: #c2577f;
+    --accent-dark: #9e3f63;
+    --cream: #fdf7f2;
+    --card: #ffffff;
+    --line: #eadfd8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    background: var(--cream);
+    line-height: 1.6;
+  }
+  a { color: var(--accent-dark); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+  /* Header */
+  header {
+    background: var(--card);
+    border-bottom: 1px solid var(--line);
+    position: sticky; top: 0; z-index: 10;
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 20px; max-width: 1040px; margin: 0 auto; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 700; font-size: 1.15rem; }
+  .brand img { height: 52px; width: auto; }
+  nav ul { list-style: none; display: flex; gap: 18px; margin: 0; padding: 0; flex-wrap: wrap; }
+  nav a { text-decoration: none; color: var(--ink); font-weight: 600; font-size: .95rem; }
+  nav a:hover { color: var(--accent); }
+
+  .btn {
+    display: inline-block; background: var(--accent); color: #fff; text-decoration: none;
+    padding: 12px 22px; border-radius: 999px; font-weight: 700;
+  }
+  .btn:hover { background: var(--accent-dark); }
+  .btn.ghost { background: transparent; color: var(--accent-dark); border: 2px solid var(--accent); }
+
+  /* Hero */
+  .hero { text-align: center; padding: 72px 20px 56px; }
+  .hero h1 { font-size: clamp(2rem, 5vw, 3rem); margin: 0 0 8px; }
+  .hero .tag { font-size: 1.3rem; color: var(--accent-dark); font-weight: 600; margin: 0 0 16px; }
+  .hero p { max-width: 620px; margin: 0 auto 28px; color: var(--muted); }
+  .hero .actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+  section { padding: 56px 0; }
+  section:nth-of-type(even) { background: var(--card); }
+  h2 { font-size: 1.9rem; margin: 0 0 8px; text-align: center; }
+  .sub { text-align: center; color: var(--muted); margin: 0 auto 32px; max-width: 640px; }
+
+  /* Services */
+  .grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px; }
+  section:nth-of-type(even) .card { background: var(--cream); }
+  .card h3 { margin: 0 0 4px; }
+  .price { color: var(--accent-dark); font-weight: 700; margin: 0 0 10px; }
+  .card p { margin: 0; color: var(--muted); font-size: .95rem; }
+  .note { text-align: center; color: var(--muted); font-size: .9rem; margin-top: 20px; }
+
+  /* Book */
+  .book { text-align: center; }
+  .book ol { text-align: left; max-width: 520px; margin: 0 auto 28px; color: var(--muted); }
+
+  /* Dog of the month */
+  .dotm { display: flex; gap: 28px; align-items: center; justify-content: center; flex-wrap: wrap; }
+  .dotm img { width: 260px; height: 260px; object-fit: cover; border-radius: 50%; border: 6px solid var(--card); box-shadow: 0 4px 18px rgba(0,0,0,.08); }
+  .dotm .txt { max-width: 380px; }
+
+  /* Contact */
+  .contact { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .contact iframe { width: 100%; height: 280px; border: 0; border-radius: 16px; }
+  .contact dl { margin: 0; }
+  .contact dt { font-weight: 700; margin-top: 12px; }
+  .contact dd { margin: 0; }
+
+  footer { background: var(--ink); color: #e9e1ec; text-align: center; padding: 28px 20px; font-size: .9rem; }
+  footer a { color: #f4c3d6; margin: 0 8px; }
+
+  @media (max-width: 640px) {
+    .nav { flex-direction: column; }
+    nav ul { justify-content: center; gap: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a class="brand" href="#top">
+      <img src="images/logo.png" alt="Punky's Pawlor Grooming & Pet Studio logo" onerror="this.style.display='none'">
+      <span>Punky's Pawlor</span>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About the Groomer</a></li>
+        <li><a href="#book">New Clients</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <div class="hero">
+    <h1>Punky's Pawlor</h1>
+    <p class="tag">Where Cuteness Meets Care!</p>
+    <p>A dog grooming studio in Annandale, NJ offering specialized grooming and tailored care for every dog, including special-needs pups. Your dog's safety and comfort always come first, so they leave looking good, feeling healthy and loved.</p>
+    <div class="actions">
+      <a class="btn" href="https://forms.gle/FfKNKf9JzQpfvrp67" target="_blank" rel="noopener">Book Today</a>
+      <a class="btn ghost" href="tel:+19082292639">Call (908) 229-2639</a>
+    </div>
+  </div>
+
+  <section id="services">
+    <div class="wrap">
+      <h2>Services &amp; Prices</h2>
+      <p class="sub">Final price depends on breed, size, coat condition and temperament.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>Bath &amp; Brush</h3>
+          <p class="price">$40 – $95+</p>
+          <p>Shampoo, nail trim, ear cleaning, drying, brushing, and a bandana or bow. From $40 for toy breeds up to $95+ for large or long-haired breeds.</p>
+        </div>
+        <div class="card">
+          <h3>Mini Groom</h3>
+          <p class="price">From $50</p>
+          <p>Everything in Bath &amp; Brush, plus a tidy-up of the face, feet, tail, sanitary area and loose hair. From $50 for toy breeds.</p>
+        </div>
+        <div class="card">
+          <h3>Full Groom</h3>
+          <p class="price">$70 – $190</p>
+          <p>Everything in Bath &amp; Brush, plus a clipper and/or scissor style suited to your pet's lifestyle. From $70 for small breeds up to $190 for large or long-haired breeds.</p>
+        </div>
+        <div class="card">
+          <h3>Express Groom</h3>
+          <p class="price">Varies + $30</p>
+          <p>A full groom on a shorter schedule with one-on-one attention and hand drying. Priced by breed and work involved, plus a $30 expedite fee.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <h2>About the Groomer</h2>
+      <!-- EDIT ME: paste the text from your current "About the Groomer" page here. -->
+      <p class="sub">Meet Meredith, the groomer behind Punky's Pawlor. Every dog gets patient, one-on-one care in a calm studio, and every owner gets a groomer who listens to how you want your dog's cut.</p>
+    </div>
+  </section>
+
+  <section id="book" class="book">
+    <div class="wrap">
+      <h2>New Clients &amp; Booking</h2>
+      <p class="sub">New to Punky's Pawlor? Start by filling out our new client form. We'll reach out to confirm your appointment.</p>
+      <ol>
+        <li>Fill out the new client form (takes a few minutes).</li>
+        <li>We'll contact you to pick a date and time.</li>
+        <li>Bring your pup in and we'll take it from there!</li>
+      </ol>
+      <a class="btn" href="https://forms.gle/FfKNKf9JzQpfvrp67" target="_blank" rel="noopener">Open the New Client Form</a>
+    </div>
+  </section>
+
+  <section id="dog-of-the-month">
+    <div class="wrap">
+      <h2>Dog of the Month</h2>
+      <div class="dotm">
+        <!-- EDIT ME: save the photo as images/dog-of-the-month.jpg (or change the file name below). -->
+        <img src="images/dog-of-the-month.jpg" alt="Gigi, Dog of the Month" onerror="this.style.display='none'">
+        <div class="txt">
+          <!-- EDIT ME: update the name and month each month. -->
+          <h3>Gigi</h3>
+          <p>Our September Dog of the Month, from Hunterdon County!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews">
+    <div class="wrap">
+      <h2>What Clients Say</h2>
+      <p class="sub">Clients love how calm and happy their dogs are after a visit, even the shy ones.</p>
+      <!-- EDIT ME: paste your three Google review quotes here as cards, copied exactly from Google, e.g.
+      <div class="grid">
+        <div class="card"><p>"Review text..."</p><p class="price">— Reviewer name</p></div>
+      </div>
+      -->
+      <p style="text-align:center"><a class="btn ghost" href="https://www.google.com/search?q=Punky%27s+Pawlor+Annandale+NJ+reviews" target="_blank" rel="noopener">Read our Google Reviews</a></p>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <h2>Contact</h2>
+      <p class="sub">Questions? Call, email or message us on social media.</p>
+      <div class="contact">
+        <dl>
+          <dt>Address</dt>
+          <dd>408 Cokesbury Rd.<br>Annandale, NJ 08801</dd>
+          <dt>Phone</dt>
+          <dd><a href="tel:+19082292639">(908) 229-2639</a></dd>
+          <dt>Email</dt>
+          <dd><a href="mailto:punkyspawlor@gmail.com">punkyspawlor@gmail.com</a></dd>
+          <dt>Follow us</dt>
+          <dd>
+            <a href="https://www.instagram.com/punkyspawlor" target="_blank" rel="noopener">Instagram</a> ·
+            <a href="https://www.facebook.com/share/dNPnJzsy8hrxKT1u/" target="_blank" rel="noopener">Facebook</a>
+          </dd>
+        </dl>
+        <iframe title="Map to Punky's Pawlor" loading="lazy"
+          src="https://www.google.com/maps?q=408+Cokesbury+Rd,+Annandale,+NJ+08801&output=embed"></iframe>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>
+    <a href="https://www.instagram.com/punkyspawlor" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://www.facebook.com/share/dNPnJzsy8hrxKT1u/" target="_blank" rel="noopener">Facebook</a>
+  </p>
+  <p>&copy; <span id="yr">2026</span> Punky's Pawlor Grooming &amp; Pet Studio · Annandale, NJ</p>
+  <script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+</footer>
+
+</body>
+</html>
