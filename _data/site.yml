@@ -3,12 +3,17 @@
 
 business_name: "Punky's Pawlor"
 tagline: "Where Cuteness Meets Care!"
+hero_photo: "/images/studio.jpg"
+hero_photo_alt: "Inside the Punky's Pawlor studio: rainbow ceiling, purple floor and a green rug with our logo"
 intro: "From specialized grooming services to tailored care for special needs dogs, we aim to set the standard, ensuring each dog leaves Punky's Pawlor not just looking fabulous, but feeling loved, healthy, and truly cherished."
 
 forms:
   book_today_url: "https://forms.gle/FfKNKf9JzQpfvrp67"
   new_client_url: "https://docs.google.com/forms/d/e/1FAIpQLScNVQKdGBXZUiY3QoNhHird8NOIo6uvWG31Pusj1MC8dCEBrg/viewform"
 
+why_heading: "Why Punky's Pawlor?"
+why_sub: "Your dog's safety and comfort is our top priority!"
+services_photo: "/images/salon.jpg"
 services_note: "Final price depends on breed, size, coat condition and temperament."
 services:
   - name: "Bath & Brush"
@@ -25,8 +30,8 @@ services:
     description: "Express Groom includes all the features of a Full Groom on a compressed schedule. Your dog will receive one-on-one attention from start to finish, including hand drying, ensuring a quick and stress-free grooming experience. Pricing varies based on breed and the degree of work involved, with an extra fee for the expedited service of $30."
 
 about:
-  photo: ""
-  photo_caption: ""
+  photo: "/images/meredith.jpg"
+  photo_caption: "Meredith with a happy client"
   body: |
     <p>Hi! I'm Meredith Maron, owner and operator of <strong>Punky's Pawlor Grooming &amp; Pet Studio</strong>, and I love caring for dogs. I have over 25 years of experience as a professional groomer and care-giver.</p>
     <p>As the former owner of <a href="https://www.facebook.com/FetchingSalonDogs" target="_blank" rel="noopener">Fetching Grooming Salon</a> in Scranton PA, I provided loving attention to all of my grooming clients in a safe, clean, calming, and fun environment. I always aimed to create a space where every furry friend is met with expertise and treated like family. Now, at <strong>Punky's Pawlor</strong>, I look forward to providing that same great service.</p>
@@ -43,6 +48,14 @@ dog_of_the_month:
   name: "Gigi"
   photo: "/images/dog-of-the-month.jpg"
   text: "Our September Dog of the Month, from Hunterdon County!"
+
+gallery:
+  - { photo: "/images/gallery-1.jpg", alt: "Yorkie with a pink bow sitting in a picnic basket" }
+  - { photo: "/images/gallery-2.jpg", alt: "Cavapoo in a Hello Summer bandana on a purple chair" }
+  - { photo: "/images/gallery-3.jpg", alt: "Red and white doodle resting on a purple chair" }
+  - { photo: "/images/gallery-4.jpg", alt: "Merle pup with a flower collar" }
+  - { photo: "/images/gallery-5.jpg", alt: "Two freshly groomed Westies in front of a rainbow" }
+  - { photo: "/images/gallery-6.jpg", alt: "Fluffy white pup with a pearl necklace and blue bow" }
 
 reviews:
   - title: "I am so happy I found this place!"

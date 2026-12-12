@@ -1,5 +1,6 @@
 ---
 ---
+{%- assign s = site.data.site -%}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,10 +9,14 @@
 <title>Punky's Pawlor | Dog Grooming Studio in Annandale, NJ</title>
 <meta name="description" content="Punky's Pawlor is a dog grooming studio in Annandale, NJ offering bath and brush, mini grooms, express grooms and full grooms, with tailored care for special-needs dogs.">
 <link rel="icon" href="{{ '/images/icon.png' | relative_url }}">
-<meta property="og:title" content="Punky's Pawlor Grooming Studio">
-<meta property="og:image" content="https://punkyspawlor.com/images/logo.png">
+<meta property="og:title" content="Punky's Pawlor Grooming & Pet Studio">
+<meta property="og:description" content="{{ s.tagline }}">
+<meta property="og:image" content="{{ '/images/studio.jpg' | absolute_url }}">
 <meta property="og:url" content="https://punkyspawlor.com/">
 <link rel="canonical" href="https://punkyspawlor.com/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Cabin:wght@400;600&family=Poppins:wght@400;500&family=Ubuntu:wght@300;400;500;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -38,112 +43,218 @@
 }
 </script>
 <style>
+  /* Brand colors, taken from the old WordPress site */
   :root {
-    --ink: #2b2230;
-    --muted: #6b6070;
-    --accent: #c2577f;
-    --accent-dark: #9e3f63;
-    --cream: #fdf7f2;
-    --card: #ffffff;
-    --line: #eadfd8;
+    --navy: #022d61;      /* top bar, section headings */
+    --purple: #8224e3;    /* menu, big headings, footer bar */
+    --lime: #81d742;      /* Book Today button, social circles */
+    --blue: #0600bf;      /* tagline */
+    --sky: #42b0e2;       /* small accents */
+    --text: #717171;      /* body text */
+    --dark: #262626;
+    --cream: #fcfaf6;
+    --light: #f2f3f3;
+    --white: #ffffff;
   }
   * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 90px; }
   body {
     margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    color: var(--ink);
-    background: var(--cream);
-    line-height: 1.6;
+    font-family: "Ubuntu", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    font-weight: 300;
+    color: var(--text);
+    background: var(--white);
+    line-height: 1.7;
+    font-size: 16px;
   }
-  a { color: var(--accent-dark); }
-  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+  img { max-width: 100%; display: block; }
+  a { color: var(--purple); }
+  .wrap { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+  h1, h2, h3, h4 { line-height: 1.25; }
 
-  /* Header */
-  header {
-    background: var(--card);
-    border-bottom: 1px solid var(--line);
-    position: sticky; top: 0; z-index: 10;
-  }
-  .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 20px; max-width: 1040px; margin: 0 auto; }
-  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 700; font-size: 1.15rem; }
-  .brand img { height: 52px; width: auto; }
-  nav ul { list-style: none; display: flex; gap: 18px; margin: 0; padding: 0; flex-wrap: wrap; }
-  nav a { text-decoration: none; color: var(--ink); font-weight: 600; font-size: .95rem; }
-  nav a:hover { color: var(--accent); }
+  /* Top bar */
+  .topbar { background: var(--navy); color: var(--white); font-family: "Poppins", sans-serif; font-size: 14px; }
+  .topbar .wrap { display: flex; justify-content: flex-end; align-items: center; gap: 22px; min-height: 40px; }
+  .topbar a { color: var(--white); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+  .topbar svg { width: 14px; height: 14px; fill: currentColor; }
+  .topbar .book { background: var(--lime); color: var(--purple); font-family: "Ubuntu", sans-serif; font-weight: 500; padding: 0 18px; align-self: stretch; }
+  .topbar .book:hover { background: #72c535; }
 
-  .btn {
-    display: inline-block; background: var(--accent); color: #fff; text-decoration: none;
-    padding: 12px 22px; border-radius: 999px; font-weight: 700;
-  }
-  .btn:hover { background: var(--accent-dark); }
-  .btn.ghost { background: transparent; color: var(--accent-dark); border: 2px solid var(--accent); }
+  /* Header and menu */
+  header { background: var(--white); position: sticky; top: 0; z-index: 20; box-shadow: 0 2px 14px rgba(2,45,97,.08); }
+  .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 20px; max-width: 1140px; margin: 0 auto; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .brand img { height: 70px; width: auto; }
+  .brand span { font-family: "Cabin", sans-serif; font-weight: 600; color: var(--purple); font-size: 1.3rem; line-height: 1.1; }
+  .brand small { display: block; font-family: "Poppins", sans-serif; font-weight: 400; color: var(--navy); font-size: .78rem; }
+  nav ul { list-style: none; display: flex; gap: 26px; margin: 0; padding: 0; }
+  nav a { font-family: "Poppins", sans-serif; text-transform: uppercase; text-decoration: none; color: var(--purple); font-size: .92rem; }
+  nav a:hover { color: var(--navy); }
+  .social { display: flex; gap: 8px; }
+  .social a { width: 30px; height: 30px; border-radius: 50%; background: var(--lime); display: inline-flex; align-items: center; justify-content: center; }
+  .social a:hover { background: #72c535; }
+  .social svg { width: 14px; height: 14px; fill: #000; }
+
+  /* Buttons */
+  .btn { display: inline-block; background: var(--lime); color: var(--purple); text-decoration: none; padding: 13px 26px; border-radius: 4px; font-family: "Ubuntu", sans-serif; font-weight: 500; font-size: 1.02rem; }
+  .btn:hover { background: #72c535; }
+  .btn.outline { background: transparent; color: var(--navy); border: 2px solid var(--navy); }
+  .btn.outline:hover { background: var(--navy); color: var(--white); }
 
   /* Hero */
-  .hero { text-align: center; padding: 72px 20px 56px; }
-  .hero h1 { font-size: clamp(2rem, 5vw, 3rem); margin: 0 0 8px; }
-  .hero .tag { font-size: 1.3rem; color: var(--accent-dark); font-weight: 600; margin: 0 auto 16px; }
-  .hero p { max-width: 620px; margin: 0 auto 28px; color: var(--muted); }
-  .hero .actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .hero { padding: 56px 0 70px; }
+  .hero .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+  .hero-photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .hero h1 { font-family: "Cabin", sans-serif; font-weight: 600; color: var(--purple); font-size: clamp(2rem, 3.6vw, 2.8rem); margin: 0 0 10px; }
+  .hero .tag { font-family: "Bree Serif", serif; color: var(--blue); font-size: clamp(1.6rem, 3vw, 2.4rem); line-height: 1.45; margin: 0 0 14px; }
+  .hero .intro { font-family: "Cabin", sans-serif; margin: 0 0 26px; }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; }
 
-  section { padding: 56px 0; }
-  section:nth-of-type(even) { background: var(--card); }
-  h2 { font-size: 1.9rem; margin: 0 0 8px; text-align: center; }
-  .sub { text-align: center; color: var(--muted); margin: 0 auto 32px; max-width: 640px; }
+  /* Navy brush-stroke band */
+  .brush { display: block; width: 100%; height: 70px; }
+
+  section { padding: 64px 0; }
+  .section-title { font-family: "Ubuntu", sans-serif; font-weight: 700; color: var(--navy); font-size: clamp(1.9rem, 3.4vw, 2.6rem); text-align: center; margin: 0 0 6px; }
+  .section-sub { text-align: center; color: var(--dark); font-weight: 400; margin: 0 auto 40px; max-width: 640px; }
 
   /* Services */
-  .grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px; }
-  section:nth-of-type(even) .card { background: var(--cream); }
-  .card h3 { margin: 0 0 4px; }
-  .price { color: var(--accent-dark); font-weight: 700; margin: 0 0 10px; }
-  .card p { margin: 0; color: var(--muted); font-size: .95rem; }
-  .note { text-align: center; color: var(--muted); font-size: .9rem; margin-top: 20px; }
+  .services { display: grid; grid-template-columns: 1fr 340px 1fr; gap: 36px; align-items: center; }
+  .svc-col { display: grid; gap: 40px; }
+  .svc img { width: 40px; height: 40px; margin-bottom: 8px; }
+  .svc h3 { font-family: "Ubuntu", sans-serif; font-weight: 500; color: var(--navy); font-size: 1.35rem; margin: 0 0 2px; }
+  .svc .price { font-weight: 500; color: var(--purple); margin: 0 0 8px; }
+  .svc p { margin: 0; }
+  .svc-col.left .svc { text-align: right; }
+  .svc-col.left .svc img { margin-left: auto; }
+  .svc-photo img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+  .note { text-align: center; font-size: .95rem; margin: 36px 0 0; }
 
-  /* Book */
-  .book { text-align: center; }
-  .book ol { text-align: left; max-width: 520px; margin: 0 auto 28px; color: var(--muted); }
+  /* Gallery */
+  .gallery-sec { background: var(--light); }
+  .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .gallery img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; transition: transform .3s; }
+  .gallery a:hover img { transform: scale(1.03); }
+  .gallery a { overflow: hidden; display: block; }
+
+  /* About */
+  .about { display: grid; grid-template-columns: 320px 1fr; gap: 44px; align-items: start; }
+  .about figure { margin: 0; }
+  .about figure img { width: 100%; }
+  .about figcaption { font-size: .9rem; margin-top: 6px; }
+  .about .section-title { text-align: left; margin-bottom: 16px; }
+  .about-text p { margin: 0 0 14px; }
+  .about-text strong { color: var(--dark); font-weight: 500; }
+  .badge { display: inline-flex; align-items: center; gap: 8px; border: 2px solid var(--navy); color: var(--navy); font-weight: 500; padding: 8px 14px; border-radius: 6px; }
+  .badge svg { width: 20px; height: 20px; fill: #f2b705; flex: none; }
+
+  /* New clients */
+  .newclient { background: var(--navy); color: #d9e1ec; text-align: center; }
+  .newclient .section-title { color: var(--white); }
+  .newclient .section-sub { color: #d9e1ec; }
+  .steps { list-style: none; padding: 0; margin: 0 auto 36px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 900px; counter-reset: step; }
+  .steps li { counter-increment: step; color: var(--white); font-weight: 400; }
+  .steps li::before { content: counter(step); display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; margin: 0 auto 12px; border-radius: 50%; background: var(--lime); color: var(--purple); font-weight: 700; font-size: 1.3rem; }
 
   /* Dog of the month */
-  .dotm { display: flex; gap: 28px; align-items: center; justify-content: center; flex-wrap: wrap; }
-  .dotm img { width: 260px; height: 260px; object-fit: cover; border-radius: 50%; border: 6px solid var(--card); box-shadow: 0 4px 18px rgba(0,0,0,.08); }
-  .dotm .txt { max-width: 380px; }
+  .dotm { display: flex; gap: 40px; align-items: center; justify-content: center; flex-wrap: wrap; }
+  .dotm img { width: 280px; height: 280px; object-fit: cover; object-position: top; border-radius: 50%; border: 8px solid var(--lime); }
+  .dotm .txt { max-width: 420px; }
+  .dotm h3 { font-family: "Bree Serif", serif; font-weight: 400; color: var(--blue); font-size: 2.2rem; margin: 0 0 4px; }
+
+  /* Reviews */
+  .reviews-sec { background: var(--light); }
+  .reviews { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .review { background: var(--white); border-radius: 18px; padding: 28px 26px; box-shadow: 0 6px 24px rgba(2,45,97,.07); }
+  .stars { color: #f2b705; letter-spacing: 2px; font-size: 1.1rem; }
+  .review h3 { font-family: "Ubuntu", sans-serif; font-weight: 500; color: var(--dark); font-size: 1.12rem; margin: 6px 0 10px; }
+  .review p { margin: 0 0 14px; }
+  .review .who { margin: 0; font-weight: 500; color: var(--navy); }
+  .review .who small { display: block; font-weight: 300; color: var(--text); }
+  .more { text-align: center; margin-top: 30px; }
 
   /* Contact */
-  .contact { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
-  .contact iframe { width: 100%; height: 280px; border: 0; border-radius: 16px; }
+  .contact { display: grid; grid-template-columns: 1fr 1.3fr; gap: 32px; align-items: stretch; }
   .contact dl { margin: 0; }
-  .contact dt { font-weight: 700; margin-top: 12px; }
+  .contact dt { font-weight: 500; color: var(--navy); margin-top: 14px; }
+  .contact dt:first-child { margin-top: 0; }
   .contact dd { margin: 0; }
+  .contact dd .btn { margin-top: 18px; }
+  .contact iframe { width: 100%; min-height: 320px; height: 100%; border: 0; }
 
-  .about { display: flex; gap: 28px; flex-wrap: wrap; justify-content: center; align-items: flex-start; }
-  .about h2 { flex-basis: 100%; }
-  .about figure { margin: 0; text-align: center; }
-  .about figure img { width: 240px; border-radius: 16px; }
-  .about figcaption { color: var(--muted); font-size: .9rem; }
-  .about-text { max-width: 620px; }
-  .badge { font-weight: 600; color: var(--accent-dark); }
-  .review h3 { font-size: 1.05rem; margin-bottom: 8px; }
-  .review p { margin-bottom: 10px; }
+  /* Footer */
+  .paws {
+    background-color: var(--cream);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='%23e9dccb' fill-opacity='.55'%3E%3Cellipse cx='30' cy='38' rx='9' ry='7'/%3E%3Ccircle cx='19' cy='26' r='4'/%3E%3Ccircle cx='27' cy='20' r='4'/%3E%3Ccircle cx='36' cy='21' r='4'/%3E%3Ccircle cx='42' cy='28' r='4'/%3E%3Cellipse cx='88' cy='96' rx='9' ry='7'/%3E%3Ccircle cx='77' cy='84' r='4'/%3E%3Ccircle cx='85' cy='78' r='4'/%3E%3Ccircle cx='94' cy='79' r='4'/%3E%3Ccircle cx='100' cy='86' r='4'/%3E%3C/g%3E%3C/svg%3E");
+    padding: 48px 0;
+    text-align: center;
+  }
+  .paws img { height: 110px; width: auto; margin: 0 auto 10px; }
+  .paws p { margin: 0; color: var(--navy); font-weight: 400; }
+  .footbar { background: var(--purple); color: var(--white); padding: 14px 0; font-size: .9rem; }
+  .footbar .wrap { display: flex; align-items: center; justify-content: center; gap: 18px; flex-wrap: wrap; }
 
-  footer { background: var(--ink); color: #e9e1ec; text-align: center; padding: 28px 20px; font-size: .9rem; }
-  footer a { color: #f4c3d6; margin: 0 8px; }
+  /* Teddi, who follows you down the page */
+  .teddi { position: fixed; right: 22px; bottom: 0; z-index: 30; width: 104px; opacity: 0; transform: translateY(40px); transition: opacity .35s, transform .35s; pointer-events: none; }
+  .teddi.show { opacity: 1; transform: translateY(0); pointer-events: auto; }
+  .teddi img { width: 100%; filter: drop-shadow(0 4px 6px rgba(0,0,0,.18)); }
+  .teddi:hover img { animation: hop .5s ease; }
+  .teddi .bubble { position: absolute; bottom: 100%; right: 50%; margin-bottom: -10px; background: var(--white); color: var(--purple); font-family: "Poppins", sans-serif; font-size: .75rem; white-space: nowrap; padding: 4px 10px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,.15); opacity: 0; transition: opacity .2s; }
+  .teddi:hover .bubble, .teddi:focus .bubble { opacity: 1; }
+  @keyframes hop { 0%,100% { transform: translateY(0); } 40% { transform: translateY(-14px); } }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .teddi, .gallery img { transition: none; }
+    .teddi:hover img { animation: none; }
+  }
 
-  @media (max-width: 640px) {
-    .nav { flex-direction: column; }
-    nav ul { justify-content: center; gap: 12px; }
+  /* Tablet and phone */
+  @media (max-width: 900px) {
+    .services { grid-template-columns: 1fr; }
+    .svc-col.left .svc { text-align: left; }
+    .svc-col.left .svc img { margin-left: 0; }
+    .svc-photo { max-width: 360px; margin: 0 auto; order: 3; }
+    .about { grid-template-columns: 1fr; }
+    .about figure { max-width: 340px; margin: 0 auto; }
+    .about .section-title { text-align: center; }
+    .reviews { grid-template-columns: 1fr; max-width: 560px; margin: 0 auto; }
+    .contact { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 760px) {
+    .topbar .wrap { justify-content: space-between; gap: 10px; font-size: 13px; padding-right: 0; }
+    .topbar .email span { display: none; }
+    .nav { flex-wrap: wrap; justify-content: center; gap: 8px 16px; padding: 8px 12px; }
+    .brand img { height: 54px; }
+    nav { order: 3; width: 100%; }
+    nav ul { justify-content: center; gap: 16px; flex-wrap: wrap; }
+    nav a { font-size: .8rem; }
+    .hero { padding: 28px 0 44px; }
+    .hero .wrap { grid-template-columns: 1fr; gap: 24px; }
+    .hero-text { text-align: center; }
+    .actions { justify-content: center; }
+    .gallery { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .steps { grid-template-columns: 1fr; }
+    section { padding: 48px 0; }
+    .teddi { width: 66px; right: 10px; }
   }
 </style>
 </head>
 <body>
-{%- assign s = site.data.site -%}
+
+<div class="topbar">
+  <div class="wrap">
+    <a href="tel:{{ s.contact.phone_link }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>{{ s.contact.phone_display }}</a>
+    <a class="email" href="mailto:{{ s.contact.email }}" aria-label="Email {{ s.contact.email }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z"/></svg><span>{{ s.contact.email }}</span></a>
+    <a class="book" href="{{ s.forms.book_today_url }}" target="_blank" rel="noopener">Book Today</a>
+  </div>
+</div>
 
 <header>
   <div class="nav">
     <a class="brand" href="#top">
-      <img src="{{ '/images/logo.png' | relative_url }}" alt="Punky's Pawlor Grooming & Pet Studio logo" onerror="this.style.display='none'">
-      <span>{{ s.business_name }}</span>
+      <img src="{{ '/images/logo.png' | relative_url }}" alt="Punky's Pawlor Grooming & Pet Studio logo">
+      <span>{{ s.business_name }}<small>{{ s.contact.street }} {{ s.contact.city_line }}</small></span>
     </a>
-    <nav>
+    <nav aria-label="Main">
       <ul>
         <li><a href="#services">Services</a></li>
         <li><a href="#about">About the Groomer</a></li>
@@ -151,60 +262,105 @@
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
+    <div class="social">
+      <a href="{{ s.contact.instagram }}" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM21.9 7.1c-.1-1.6-.4-3-1.6-4.2S17.7 1.3 16.1 1.2C14.4 1.1 9.6 1.1 7.9 1.2 6.3 1.3 4.9 1.6 3.7 2.8S2.1 5.5 2 7.1c-.1 1.7-.1 6.5 0 8.2.1 1.6.4 3 1.6 4.2s2.6 1.5 4.2 1.6c1.7.1 6.5.1 8.2 0 1.6-.1 3-.4 4.2-1.6s1.5-2.6 1.6-4.2c.2-1.7.2-6.5.1-8.2zm-2.2 10.2a3.3 3.3 0 0 1-1.9 1.9c-1.3.5-4.4.4-5.8.4s-4.5.1-5.8-.4a3.3 3.3 0 0 1-1.9-1.9c-.5-1.3-.4-4.4-.4-5.8s-.1-4.5.4-5.8a3.3 3.3 0 0 1 1.9-1.9C7.5 3.3 10.6 3.4 12 3.4s4.5-.1 5.8.4a3.3 3.3 0 0 1 1.9 1.9c.5 1.3.4 4.4.4 5.8s.1 4.5-.4 5.8z"/></svg></a>
+      <a href="{{ s.contact.facebook }}" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8V6c0-.9.6-1.1 1-1.1h2.6V1h-3.6C10.1 1 9.4 3.9 9.4 5.8V8H7v4h2.4v11H14V12h3.2l.4-4z"/></svg></a>
+    </div>
   </div>
 </header>
 
 <main id="top">
 
   <div class="hero">
-    <h1>{{ s.business_name }}</h1>
-    <p class="tag">{{ s.tagline }}</p>
-    <p>{{ s.intro }}</p>
-    <div class="actions">
-      <a class="btn" href="{{ s.forms.book_today_url }}" target="_blank" rel="noopener">Book Today</a>
-      <a class="btn ghost" href="tel:{{ s.contact.phone_link }}">Call {{ s.contact.phone_display }}</a>
+    <div class="wrap">
+      <div class="hero-photo">
+        <img src="{{ s.hero_photo | relative_url }}" alt="{{ s.hero_photo_alt }}">
+      </div>
+      <div class="hero-text">
+        <h1>About the Grooming Studio</h1>
+        <p class="tag">{{ s.business_name }} - {{ s.tagline }}</p>
+        <p class="intro">{{ s.intro }}</p>
+        <div class="actions">
+          <a class="btn" href="{{ s.forms.book_today_url }}" target="_blank" rel="noopener">Book Today</a>
+          <a class="btn outline" href="tel:{{ s.contact.phone_link }}">Call {{ s.contact.phone_display }}</a>
+        </div>
+      </div>
     </div>
   </div>
 
+  <svg class="brush" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path fill="#022d61" d="M0 22 L40 18 L70 24 L110 15 L160 21 L210 13 L260 20 L300 12 L350 19 L400 14 L460 22 L520 11 L570 18 L620 13 L690 21 L740 10 L800 19 L860 12 L910 20 L970 14 L1030 22 L1080 12 L1130 19 L1190 13 L1250 21 L1300 15 L1350 22 L1400 14 L1440 19 L1440 70 L0 70 Z"/></svg>
+
   <section id="services">
     <div class="wrap">
-      <h2>Services &amp; Prices</h2>
-      <p class="sub">{{ s.services_note }}</p>
-      <div class="grid">
-        {%- for svc in s.services %}
-        <div class="card">
-          <h3>{{ svc.name }}</h3>
-          <p class="price">{{ svc.price }}</p>
-          <p>{{ svc.description }}</p>
+      <h2 class="section-title">{{ s.why_heading }}</h2>
+      <p class="section-sub">{{ s.why_sub }}</p>
+      {%- assign half = s.services.size | plus: 1 | divided_by: 2 %}
+      <div class="services">
+        <div class="svc-col left">
+          {%- for svc in s.services limit: half %}
+          <div class="svc">
+            <img src="{{ '/images/icon.png' | relative_url }}" alt="" loading="lazy">
+            <h3>{{ svc.name }}</h3>
+            <p class="price">{{ svc.price }}</p>
+            <p>{{ svc.description }}</p>
+          </div>
+          {%- endfor %}
         </div>
+        <div class="svc-photo">
+          <img src="{{ s.services_photo | relative_url }}" alt="A freshly groomed dog on the purple grooming table under a pink chandelier" loading="lazy">
+        </div>
+        <div class="svc-col">
+          {%- for svc in s.services offset: half %}
+          <div class="svc">
+            <img src="{{ '/images/icon.png' | relative_url }}" alt="" loading="lazy">
+            <h3>{{ svc.name }}</h3>
+            <p class="price">{{ svc.price }}</p>
+            <p>{{ svc.description }}</p>
+          </div>
+          {%- endfor %}
+        </div>
+      </div>
+      <p class="note">{{ s.services_note }}</p>
+    </div>
+  </section>
+
+  {%- if s.gallery and s.gallery.size > 0 %}
+  <section class="gallery-sec" id="gallery">
+    <div class="wrap">
+      <h2 class="section-title">Our Gallery</h2>
+      <p class="section-sub">Fresh from the grooming table.</p>
+      <div class="gallery">
+        {%- for g in s.gallery %}
+        <a href="{{ g.photo | relative_url }}" target="_blank" rel="noopener"><img src="{{ g.photo | relative_url }}" alt="{{ g.alt }}" loading="lazy"></a>
         {%- endfor %}
       </div>
     </div>
   </section>
+  {%- endif %}
 
   <section id="about">
     <div class="wrap about">
-      <h2>About the Groomer</h2>
       {%- if s.about.photo and s.about.photo != "" %}
       <figure>
-        <img src="{{ s.about.photo | relative_url }}" alt="{{ s.about.photo_caption | default: 'Meredith, the groomer' }}">
+        <img src="{{ s.about.photo | relative_url }}" alt="{{ s.about.photo_caption | default: 'Meredith, the groomer' }}" loading="lazy">
         {%- if s.about.photo_caption and s.about.photo_caption != "" %}<figcaption>{{ s.about.photo_caption }}</figcaption>{% endif %}
       </figure>
       {%- endif %}
       <div class="about-text">
+        <h2 class="section-title">About the Groomer</h2>
         {{ s.about.body | markdownify }}
         {%- if s.about.badge and s.about.badge != "" %}
-        <p class="badge">{{ s.about.badge }}</p>
+        <p class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.6 7 .7-5.3 4.8 1.6 7L12 17.5 5.7 21l1.6-7L2 9.3l7-.7z"/></svg>{{ s.about.badge }}</p>
         {%- endif %}
       </div>
     </div>
   </section>
 
-  <section id="book" class="book">
+  <section id="book" class="newclient">
     <div class="wrap">
-      <h2>New Clients &amp; Booking</h2>
-      <p class="sub">{{ s.new_clients.intro }}</p>
-      <ol>
+      <h2 class="section-title">New Clients &amp; Booking</h2>
+      <p class="section-sub">{{ s.new_clients.intro }}</p>
+      <ol class="steps">
         {%- for step in s.new_clients.steps %}
         <li>{{ step }}</li>
         {%- endfor %}
@@ -215,10 +371,10 @@
 
   <section id="dog-of-the-month">
     <div class="wrap">
-      <h2>Dog of the Month</h2>
+      <h2 class="section-title" style="margin-bottom:32px">Dog of the Month</h2>
       <div class="dotm">
         {%- if s.dog_of_the_month.photo and s.dog_of_the_month.photo != "" %}
-        <img src="{{ s.dog_of_the_month.photo | relative_url }}" alt="{{ s.dog_of_the_month.name }}, Dog of the Month" onerror="this.style.display='none'">
+        <img src="{{ s.dog_of_the_month.photo | relative_url }}" alt="{{ s.dog_of_the_month.name }}, Dog of the Month" loading="lazy">
         {%- endif %}
         <div class="txt">
           <h3>{{ s.dog_of_the_month.name }}</h3>
@@ -228,26 +384,28 @@
     </div>
   </section>
 
-  <section id="reviews">
+  <section id="reviews" class="reviews-sec">
     <div class="wrap">
-      <h2>What Clients Say</h2>
-      <div class="grid">
+      <h2 class="section-title">What Clients Say</h2>
+      <p class="section-sub">From our Google reviews.</p>
+      <div class="reviews">
         {%- for r in s.reviews %}
-        <div class="card review">
+        <div class="review">
+          <div class="stars" aria-label="5 stars">★★★★★</div>
           <h3>{{ r.title }}</h3>
           <p>“{{ r.text }}”</p>
-          <p class="price">— {{ r.name }}, Google Review</p>
+          <p class="who">{{ r.name }}<small>Google Review</small></p>
         </div>
         {%- endfor %}
       </div>
-      <p style="text-align:center; margin-top:24px"><a class="btn ghost" href="https://www.google.com/search?q=Punky%27s+Pawlor+Annandale+NJ+reviews" target="_blank" rel="noopener">Read more Google Reviews</a></p>
+      <p class="more"><a class="btn outline" href="https://www.google.com/search?q=Punky%27s+Pawlor+Annandale+NJ+reviews" target="_blank" rel="noopener">Read more Google Reviews</a></p>
     </div>
   </section>
 
   <section id="contact">
     <div class="wrap">
-      <h2>Contact</h2>
-      <p class="sub">Questions? Text or call, email, or message us on social media.</p>
+      <h2 class="section-title">Contact</h2>
+      <p class="section-sub">Questions? Text or call, email, or message us on social media.</p>
       <div class="contact">
         <dl>
           <dt>Address</dt>
@@ -261,6 +419,7 @@
             <a href="{{ s.contact.instagram }}" target="_blank" rel="noopener">Instagram</a> ·
             <a href="{{ s.contact.facebook }}" target="_blank" rel="noopener">Facebook</a>
           </dd>
+          <dd><a class="btn" href="{{ s.forms.book_today_url }}" target="_blank" rel="noopener">Book Today</a></dd>
         </dl>
         <iframe title="Map to Punky's Pawlor" loading="lazy"
           src="https://www.google.com/maps?q={{ s.contact.street | append: ' ' | append: s.contact.city_line | url_encode }}&output=embed"></iframe>
@@ -271,12 +430,33 @@
 </main>
 
 <footer>
-  <p>
-    <a href="{{ s.contact.instagram }}" target="_blank" rel="noopener">Instagram</a>
-    <a href="{{ s.contact.facebook }}" target="_blank" rel="noopener">Facebook</a>
-  </p>
-  <p>&copy; {{ site.time | date: "%Y" }} Punky's Pawlor Grooming &amp; Pet Studio · Annandale, NJ</p>
+  <div class="paws">
+    <img src="{{ '/images/logo.png' | relative_url }}" alt="" loading="lazy">
+    <p>{{ s.business_name }} Grooming &amp; Pet Studio · {{ s.contact.street }} {{ s.contact.city_line }}</p>
+  </div>
+  <div class="footbar">
+    <div class="wrap">
+      <div class="social">
+        <a href="{{ s.contact.instagram }}" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM21.9 7.1c-.1-1.6-.4-3-1.6-4.2S17.7 1.3 16.1 1.2C14.4 1.1 9.6 1.1 7.9 1.2 6.3 1.3 4.9 1.6 3.7 2.8S2.1 5.5 2 7.1c-.1 1.7-.1 6.5 0 8.2.1 1.6.4 3 1.6 4.2s2.6 1.5 4.2 1.6c1.7.1 6.5.1 8.2 0 1.6-.1 3-.4 4.2-1.6s1.5-2.6 1.6-4.2c.2-1.7.2-6.5.1-8.2zm-2.2 10.2a3.3 3.3 0 0 1-1.9 1.9c-1.3.5-4.4.4-5.8.4s-4.5.1-5.8-.4a3.3 3.3 0 0 1-1.9-1.9c-.5-1.3-.4-4.4-.4-5.8s-.1-4.5.4-5.8a3.3 3.3 0 0 1 1.9-1.9C7.5 3.3 10.6 3.4 12 3.4s4.5-.1 5.8.4a3.3 3.3 0 0 1 1.9 1.9c.5 1.3.4 4.4.4 5.8s.1 4.5-.4 5.8z"/></svg></a>
+        <a href="{{ s.contact.facebook }}" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8V6c0-.9.6-1.1 1-1.1h2.6V1h-3.6C10.1 1 9.4 3.9 9.4 5.8V8H7v4h2.4v11H14V12h3.2l.4-4z"/></svg></a>
+      </div>
+      <span>&copy; {{ site.time | date: "%Y" }} Punky's Pawlor Grooming &amp; Pet Studio</span>
+    </div>
+  </div>
 </footer>
+
+<a class="teddi" id="teddi" href="#top" aria-label="Back to top">
+  <span class="bubble">Back to top!</span>
+  <img src="{{ '/images/teddi.png' | relative_url }}" alt="Teddi, the studio dog">
+</a>
+<script>
+  (function () {
+    var t = document.getElementById('teddi');
+    function check() { t.classList.toggle('show', window.scrollY > 300); }
+    window.addEventListener('scroll', check, { passive: true });
+    check();
+  })();
+</script>
 
 </body>
 </html>

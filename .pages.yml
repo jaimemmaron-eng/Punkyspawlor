@@ -12,6 +12,8 @@ content:
     fields:
       - { name: business_name, label: Business name, type: string }
       - { name: tagline, label: Tagline, type: string }
+      - { name: hero_photo, label: Big photo at the top, type: image }
+      - { name: hero_photo_alt, label: "Big photo description (for screen readers)", type: string }
       - { name: intro, label: Intro under the tagline, type: text }
       - name: forms
         label: Google Form links
@@ -19,7 +21,10 @@ content:
         fields:
           - { name: book_today_url, label: "Book Today form link", type: string }
           - { name: new_client_url, label: "New Client form link", type: string }
-      - { name: services_note, label: Note above the prices, type: string }
+      - { name: why_heading, label: Services heading, type: string }
+      - { name: why_sub, label: Line under the services heading, type: string }
+      - { name: services_photo, label: Photo in the middle of the services, type: image }
+      - { name: services_note, label: Note under the prices, type: string }
       - name: services
         label: Services and prices
         type: object
@@ -49,6 +54,13 @@ content:
           - { name: name, label: "Dog's name", type: string }
           - { name: photo, label: Photo, type: image }
           - { name: text, label: Text, type: text }
+      - name: gallery
+        label: Photo gallery
+        type: object
+        list: true
+        fields:
+          - { name: photo, label: Photo, type: image }
+          - { name: alt, label: "What's in the photo (for screen readers)", type: string }
       - name: reviews
         label: Reviews
         type: object
