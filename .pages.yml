@@ -19,8 +19,7 @@ content:
         label: Google Form links
         type: object
         fields:
-          - { name: book_today_url, label: "Book Today form link", type: string }
-          - { name: new_client_url, label: "New Client form link", type: string }
+          - { name: client_form_url, label: "New Customer Form link (every Book Today and New Client button opens this)", type: string }
       - { name: why_heading, label: Services heading, type: string }
       - { name: why_sub, label: Line under the services heading, type: string }
       - { name: services_photo, label: Photo in the middle of the services, type: image }

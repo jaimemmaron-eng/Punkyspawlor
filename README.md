@@ -8,5 +8,4 @@ Site for https://punkyspawlor.com, built by GitHub Pages (Jekyll).
 - Photos go in the `images/` folder: `logo.png`, `icon.png`, `dog-of-the-month.jpg`, plus any you upload in Pages CMS.
 
 ## Forms (linked, not embedded)
-- Book Today: Appointment Request form (`forms.book_today_url`)
-- New Client: New Customer Form (`forms.new_client_url`)
+- Book Today and New Client buttons: New Customer Form (`forms.client_form_url`)

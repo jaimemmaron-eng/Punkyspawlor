@@ -253,7 +253,7 @@
   <div class="wrap">
     <a href="sms:{{ s.contact.phone_link }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 1-2z"/></svg>{{ s.contact.phone_display }}</a>
     <a class="email" href="mailto:{{ s.contact.email }}" aria-label="Email {{ s.contact.email }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z"/></svg><span>{{ s.contact.email }}</span></a>
-    <a class="book" href="{{ s.forms.book_today_url }}" target="_blank" rel="noopener">Book Today</a>
+    <a class="book" href="{{ s.forms.client_form_url }}" target="_blank" rel="noopener">Book Today</a>
   </div>
 </div>
 
@@ -290,7 +290,7 @@
         <p class="tag">{{ s.business_name }} - {{ s.tagline }}</p>
         <p class="intro">{{ s.intro }}</p>
         <div class="actions">
-          <a class="btn" href="{{ s.forms.book_today_url }}" target="_blank" rel="noopener">Book Today</a>
+          <a class="btn" href="{{ s.forms.client_form_url }}" target="_blank" rel="noopener">Book Today</a>
           <a class="btn outline" href="sms:{{ s.contact.phone_link }}">Text {{ s.contact.phone_display }}</a>
         </div>
       </div>
@@ -374,7 +374,7 @@
         <li>{{ step }}</li>
         {%- endfor %}
       </ol>
-      <a class="btn" href="{{ s.forms.new_client_url }}" target="_blank" rel="noopener">Open the New Client Form</a>
+      <a class="btn" href="{{ s.forms.client_form_url }}" target="_blank" rel="noopener">Open the New Client Form</a>
     </div>
   </section>
 
@@ -428,7 +428,7 @@
             <a href="{{ s.contact.instagram }}" target="_blank" rel="noopener">Instagram</a> ·
             <a href="{{ s.contact.facebook }}" target="_blank" rel="noopener">Facebook</a>
           </dd>
-          <dd><a class="btn" href="{{ s.forms.book_today_url }}" target="_blank" rel="noopener">Book Today</a></dd>
+          <dd><a class="btn" href="{{ s.forms.client_form_url }}" target="_blank" rel="noopener">Book Today</a></dd>
         </dl>
         <iframe title="Map to Punky's Pawlor" loading="lazy"
           src="https://www.google.com/maps?q={{ s.contact.street | append: ' ' | append: s.contact.city_line | url_encode }}&output=embed"></iframe>
