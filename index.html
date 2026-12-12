@@ -1,3 +1,5 @@
+---
+---
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Punky's Pawlor | Dog Grooming Studio in Annandale, NJ</title>
 <meta name="description" content="Punky's Pawlor is a dog grooming studio in Annandale, NJ offering bath and brush, mini grooms, express grooms and full grooms, with tailored care for special-needs dogs.">
-<link rel="icon" href="images/icon.png">
+<link rel="icon" href="/images/icon.png">
 <meta property="og:title" content="Punky's Pawlor Grooming Studio">
 <meta property="og:image" content="https://punkyspawlor.com/images/logo.png">
 <meta property="og:url" content="https://punkyspawlor.com/">
@@ -113,6 +115,16 @@
   .contact dt { font-weight: 700; margin-top: 12px; }
   .contact dd { margin: 0; }
 
+  .about { display: flex; gap: 28px; flex-wrap: wrap; justify-content: center; align-items: flex-start; }
+  .about h2 { flex-basis: 100%; }
+  .about figure { margin: 0; text-align: center; }
+  .about figure img { width: 240px; border-radius: 16px; }
+  .about figcaption { color: var(--muted); font-size: .9rem; }
+  .about-text { max-width: 620px; }
+  .badge { font-weight: 600; color: var(--accent-dark); }
+  .review h3 { font-size: 1.05rem; margin-bottom: 8px; }
+  .review p { margin-bottom: 10px; }
+
   footer { background: var(--ink); color: #e9e1ec; text-align: center; padding: 28px 20px; font-size: .9rem; }
   footer a { color: #f4c3d6; margin: 0 8px; }
 
@@ -123,12 +135,13 @@
 </style>
 </head>
 <body>
+{%- assign s = site.data.site -%}
 
 <header>
   <div class="nav">
     <a class="brand" href="#top">
-      <img src="images/logo.png" alt="Punky's Pawlor Grooming & Pet Studio logo" onerror="this.style.display='none'">
-      <span>Punky's Pawlor</span>
+      <img src="/images/logo.png" alt="Punky's Pawlor Grooming & Pet Studio logo" onerror="this.style.display='none'">
+      <span>{{ s.business_name }}</span>
     </a>
     <nav>
       <ul>
@@ -144,62 +157,59 @@
 <main id="top">
 
   <div class="hero">
-    <h1>Punky's Pawlor</h1>
-    <p class="tag">Where Cuteness Meets Care!</p>
-    <p>A dog grooming studio in Annandale, NJ offering specialized grooming and tailored care for every dog, including special-needs pups. Your dog's safety and comfort always come first, so they leave looking good, feeling healthy and loved.</p>
+    <h1>{{ s.business_name }}</h1>
+    <p class="tag">{{ s.tagline }}</p>
+    <p>{{ s.intro }}</p>
     <div class="actions">
-      <a class="btn" href="https://forms.gle/FfKNKf9JzQpfvrp67" target="_blank" rel="noopener">Book Today</a>
-      <a class="btn ghost" href="tel:+19082292639">Call (908) 229-2639</a>
+      <a class="btn" href="{{ s.forms.book_today_url }}" target="_blank" rel="noopener">Book Today</a>
+      <a class="btn ghost" href="tel:{{ s.contact.phone_link }}">Call {{ s.contact.phone_display }}</a>
     </div>
   </div>
 
   <section id="services">
     <div class="wrap">
       <h2>Services &amp; Prices</h2>
-      <p class="sub">Final price depends on breed, size, coat condition and temperament.</p>
+      <p class="sub">{{ s.services_note }}</p>
       <div class="grid">
+        {%- for svc in s.services %}
         <div class="card">
-          <h3>Bath &amp; Brush</h3>
-          <p class="price">$40 – $95+</p>
-          <p>Shampoo, nail trim, ear cleaning, drying, brushing, and a bandana or bow. From $40 for toy breeds up to $95+ for large or long-haired breeds.</p>
+          <h3>{{ svc.name }}</h3>
+          <p class="price">{{ svc.price }}</p>
+          <p>{{ svc.description }}</p>
         </div>
-        <div class="card">
-          <h3>Mini Groom</h3>
-          <p class="price">From $50</p>
-          <p>Everything in Bath &amp; Brush, plus a tidy-up of the face, feet, tail, sanitary area and loose hair. From $50 for toy breeds.</p>
-        </div>
-        <div class="card">
-          <h3>Full Groom</h3>
-          <p class="price">$70 – $190</p>
-          <p>Everything in Bath &amp; Brush, plus a clipper and/or scissor style suited to your pet's lifestyle. From $70 for small breeds up to $190 for large or long-haired breeds.</p>
-        </div>
-        <div class="card">
-          <h3>Express Groom</h3>
-          <p class="price">Varies + $30</p>
-          <p>A full groom on a shorter schedule with one-on-one attention and hand drying. Priced by breed and work involved, plus a $30 expedite fee.</p>
-        </div>
+        {%- endfor %}
       </div>
     </div>
   </section>
 
   <section id="about">
-    <div class="wrap">
+    <div class="wrap about">
       <h2>About the Groomer</h2>
-      <!-- EDIT ME: paste the text from your current "About the Groomer" page here. -->
-      <p class="sub">Meet Meredith, the groomer behind Punky's Pawlor. Every dog gets patient, one-on-one care in a calm studio, and every owner gets a groomer who listens to how you want your dog's cut.</p>
+      {%- if s.about.photo and s.about.photo != "" %}
+      <figure>
+        <img src="{{ s.about.photo }}" alt="{{ s.about.photo_caption | default: 'Meredith, the groomer' }}">
+        {%- if s.about.photo_caption and s.about.photo_caption != "" %}<figcaption>{{ s.about.photo_caption }}</figcaption>{% endif %}
+      </figure>
+      {%- endif %}
+      <div class="about-text">
+        {{ s.about.body | markdownify }}
+        {%- if s.about.badge and s.about.badge != "" %}
+        <p class="badge">{{ s.about.badge }}</p>
+        {%- endif %}
+      </div>
     </div>
   </section>
 
   <section id="book" class="book">
     <div class="wrap">
       <h2>New Clients &amp; Booking</h2>
-      <p class="sub">New to Punky's Pawlor? Start by filling out our new client form. We'll reach out to confirm your appointment.</p>
+      <p class="sub">{{ s.new_clients.intro }}</p>
       <ol>
-        <li>Fill out the new client form (takes a few minutes).</li>
-        <li>We'll contact you to pick a date and time.</li>
-        <li>Bring your pup in and we'll take it from there!</li>
+        {%- for step in s.new_clients.steps %}
+        <li>{{ step }}</li>
+        {%- endfor %}
       </ol>
-      <a class="btn" href="https://forms.gle/FfKNKf9JzQpfvrp67" target="_blank" rel="noopener">Open the New Client Form</a>
+      <a class="btn" href="{{ s.forms.new_client_url }}" target="_blank" rel="noopener">Open the New Client Form</a>
     </div>
   </section>
 
@@ -207,12 +217,12 @@
     <div class="wrap">
       <h2>Dog of the Month</h2>
       <div class="dotm">
-        <!-- EDIT ME: save the photo as images/dog-of-the-month.jpg (or change the file name below). -->
-        <img src="images/dog-of-the-month.jpg" alt="Gigi, Dog of the Month" onerror="this.style.display='none'">
+        {%- if s.dog_of_the_month.photo and s.dog_of_the_month.photo != "" %}
+        <img src="{{ s.dog_of_the_month.photo }}" alt="{{ s.dog_of_the_month.name }}, Dog of the Month" onerror="this.style.display='none'">
+        {%- endif %}
         <div class="txt">
-          <!-- EDIT ME: update the name and month each month. -->
-          <h3>Gigi</h3>
-          <p>Our September Dog of the Month, from Hunterdon County!</p>
+          <h3>{{ s.dog_of_the_month.name }}</h3>
+          <p>{{ s.dog_of_the_month.text }}</p>
         </div>
       </div>
     </div>
@@ -221,36 +231,39 @@
   <section id="reviews">
     <div class="wrap">
       <h2>What Clients Say</h2>
-      <p class="sub">Clients love how calm and happy their dogs are after a visit, even the shy ones.</p>
-      <!-- EDIT ME: paste your three Google review quotes here as cards, copied exactly from Google, e.g.
       <div class="grid">
-        <div class="card"><p>"Review text..."</p><p class="price">— Reviewer name</p></div>
+        {%- for r in s.reviews %}
+        <div class="card review">
+          <h3>{{ r.title }}</h3>
+          <p>“{{ r.text }}”</p>
+          <p class="price">— {{ r.name }}, Google Review</p>
+        </div>
+        {%- endfor %}
       </div>
-      -->
-      <p style="text-align:center"><a class="btn ghost" href="https://www.google.com/search?q=Punky%27s+Pawlor+Annandale+NJ+reviews" target="_blank" rel="noopener">Read our Google Reviews</a></p>
+      <p style="text-align:center; margin-top:24px"><a class="btn ghost" href="https://www.google.com/search?q=Punky%27s+Pawlor+Annandale+NJ+reviews" target="_blank" rel="noopener">Read more Google Reviews</a></p>
     </div>
   </section>
 
   <section id="contact">
     <div class="wrap">
       <h2>Contact</h2>
-      <p class="sub">Questions? Call, email or message us on social media.</p>
+      <p class="sub">Questions? Text or call, email, or message us on social media.</p>
       <div class="contact">
         <dl>
           <dt>Address</dt>
-          <dd>408 Cokesbury Rd.<br>Annandale, NJ 08801</dd>
-          <dt>Phone</dt>
-          <dd><a href="tel:+19082292639">(908) 229-2639</a></dd>
+          <dd>{{ s.contact.street }}<br>{{ s.contact.city_line }}</dd>
+          <dt>Text or Call</dt>
+          <dd><a href="tel:{{ s.contact.phone_link }}">{{ s.contact.phone_display }}</a></dd>
           <dt>Email</dt>
-          <dd><a href="mailto:punkyspawlor@gmail.com">punkyspawlor@gmail.com</a></dd>
+          <dd><a href="mailto:{{ s.contact.email }}">{{ s.contact.email }}</a></dd>
           <dt>Follow us</dt>
           <dd>
-            <a href="https://www.instagram.com/punkyspawlor" target="_blank" rel="noopener">Instagram</a> ·
-            <a href="https://www.facebook.com/share/dNPnJzsy8hrxKT1u/" target="_blank" rel="noopener">Facebook</a>
+            <a href="{{ s.contact.instagram }}" target="_blank" rel="noopener">Instagram</a> ·
+            <a href="{{ s.contact.facebook }}" target="_blank" rel="noopener">Facebook</a>
           </dd>
         </dl>
         <iframe title="Map to Punky's Pawlor" loading="lazy"
-          src="https://www.google.com/maps?q=408+Cokesbury+Rd,+Annandale,+NJ+08801&output=embed"></iframe>
+          src="https://www.google.com/maps?q={{ s.contact.street | append: ' ' | append: s.contact.city_line | url_encode }}&output=embed"></iframe>
       </div>
     </div>
   </section>
@@ -259,11 +272,10 @@
 
 <footer>
   <p>
-    <a href="https://www.instagram.com/punkyspawlor" target="_blank" rel="noopener">Instagram</a>
-    <a href="https://www.facebook.com/share/dNPnJzsy8hrxKT1u/" target="_blank" rel="noopener">Facebook</a>
+    <a href="{{ s.contact.instagram }}" target="_blank" rel="noopener">Instagram</a>
+    <a href="{{ s.contact.facebook }}" target="_blank" rel="noopener">Facebook</a>
   </p>
-  <p>&copy; <span id="yr">2026</span> Punky's Pawlor Grooming &amp; Pet Studio · Annandale, NJ</p>
-  <script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+  <p>&copy; {{ site.time | date: "%Y" }} Punky's Pawlor Grooming &amp; Pet Studio · Annandale, NJ</p>
 </footer>
 
 </body>

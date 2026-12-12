@@ -1,0 +1,65 @@
+# Website content for Punky's Pawlor.
+# Edit this in Pages CMS (app.pagescms.org), or by hand here.
+
+business_name: "Punky's Pawlor"
+tagline: "Where Cuteness Meets Care!"
+intro: "From specialized grooming services to tailored care for special needs dogs, we aim to set the standard, ensuring each dog leaves Punky's Pawlor not just looking fabulous, but feeling loved, healthy, and truly cherished."
+
+forms:
+  book_today_url: "https://forms.gle/FfKNKf9JzQpfvrp67"
+  new_client_url: "https://docs.google.com/forms/d/e/1FAIpQLScNVQKdGBXZUiY3QoNhHird8NOIo6uvWG31Pusj1MC8dCEBrg/viewform"
+
+services_note: "Final price depends on breed, size, coat condition and temperament."
+services:
+  - name: "Bath & Brush"
+    price: "$40 – $95+"
+    description: "Begins with a shampoo to clean & rejuvenate skin & coat. Next we trim nails & clean ears. Your pet is then fluffed dry, brushed & combed. Finished with your choice of bandana or bow. Prices vary, starting at $40 for toy breeds up to $95 or more for long haired or larger breeds."
+  - name: "Mini Groom"
+    price: "From $50"
+    description: "Includes all features of the Bath & Brush, then additional trim of face, feet, tail sanitary area and loose hairs. This also helps prolong your pet's full body haircut. Prices vary, starting at $50 for toy breeds."
+  - name: "Full Groom"
+    price: "$70 – $190"
+    description: "Includes all features of the Bath & Brush, plus full clipper and/or scissored hair style customized to fit your pet's lifestyle. Starting at $70 for small breeds and up to $190 for longer haired or large breeds. Prices will vary based on the condition of their coat and temperament."
+  - name: "Express Groom"
+    price: "Varies + $30"
+    description: "Express Groom includes all the features of a Full Groom on a compressed schedule. Your dog will receive one-on-one attention from start to finish, including hand drying, ensuring a quick and stress-free grooming experience. Pricing varies based on breed and the degree of work involved, with an extra fee for the expedited service of $30."
+
+about:
+  photo: ""
+  photo_caption: ""
+  body: |
+    <p>Hi! I'm Meredith Maron, owner and operator of <strong>Punky's Pawlor Grooming &amp; Pet Studio</strong>, and I love caring for dogs. I have over 25 years of experience as a professional groomer and care-giver.</p>
+    <p>As the former owner of <a href="https://www.facebook.com/FetchingSalonDogs" target="_blank" rel="noopener">Fetching Grooming Salon</a> in Scranton PA, I provided loving attention to all of my grooming clients in a safe, clean, calming, and fun environment. I always aimed to create a space where every furry friend is met with expertise and treated like family. Now, at <strong>Punky's Pawlor</strong>, I look forward to providing that same great service.</p>
+  badge: "Meredith is rated a “Star Sitter” on Rover.com"
+
+new_clients:
+  intro: "Before your first groom, please fill out our new client form; you can add multiple dogs to the same form. We will call or text you when we receive your response!"
+  steps:
+    - "Fill out the new client form (takes a few minutes)."
+    - "We'll call or text you to pick a date and time."
+    - "Bring your pup in and we'll take it from there!"
+
+dog_of_the_month:
+  name: "Gigi"
+  photo: "/images/dog-of-the-month.jpg"
+  text: "Our September Dog of the Month, from Hunterdon County!"
+
+reviews:
+  - title: "I am so happy I found this place!"
+    text: "Meredith, the owner is so sweet to my dog & myself. my dog doesn't like just anyone, but loves Meredith and she always looks so adorable when I pick her up. Idk how she does it ! I feel very confident bringing my dog here & wouldn't go anywhere else."
+    name: "nicholette peoples"
+  - title: "Meredith puts Fin at ease"
+    text: "Our Yorkie, Finley, is not comfortable getting groomed. Meredith puts Fin at ease during his grooming. She does a terrific job."
+    name: "Lee Granahan"
+  - title: "Meredith is amazing with dogs"
+    text: "My little one took to her immediately! Meredith understands different cuts and listens to her clients, she's very caring. My little one always comes back feeling and looking great after her visits 😊"
+    name: "Jacquie B"
+
+contact:
+  street: "408 Cokesbury Rd."
+  city_line: "Annandale, NJ 08801"
+  phone_display: "(908) 229-2639"
+  phone_link: "+19082292639"
+  email: "punkyspawlor@gmail.com"
+  instagram: "https://www.instagram.com/punkyspawlor"
+  facebook: "https://www.facebook.com/share/dNPnJzsy8hrxKT1u/"

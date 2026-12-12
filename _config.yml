@@ -1,0 +1,6 @@
+title: "Punky's Pawlor"
+url: "https://punkyspawlor.com"
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
