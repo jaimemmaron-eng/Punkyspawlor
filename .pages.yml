@@ -76,7 +76,7 @@ content:
           - { name: street, label: Street, type: string }
           - { name: city_line, label: "Town, state, ZIP", type: string }
           - { name: phone_display, label: "Phone (as shown)", type: string }
-          - { name: phone_link, label: "Phone (digits for tap-to-call, like +19082292639)", type: string }
+          - { name: phone_link, label: "Phone (digits for tap-to-text, like +19082292639)", type: string }
           - { name: email, label: Email, type: string }
           - { name: instagram, label: Instagram link, type: string }
           - { name: facebook, label: Facebook link, type: string }

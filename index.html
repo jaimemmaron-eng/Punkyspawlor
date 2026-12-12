@@ -242,7 +242,7 @@
 
 <div class="topbar">
   <div class="wrap">
-    <a href="tel:{{ s.contact.phone_link }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>{{ s.contact.phone_display }}</a>
+    <a href="sms:{{ s.contact.phone_link }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 1-2z"/></svg>{{ s.contact.phone_display }}</a>
     <a class="email" href="mailto:{{ s.contact.email }}" aria-label="Email {{ s.contact.email }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z"/></svg><span>{{ s.contact.email }}</span></a>
     <a class="book" href="{{ s.forms.book_today_url }}" target="_blank" rel="noopener">Book Today</a>
   </div>
@@ -282,7 +282,7 @@
         <p class="intro">{{ s.intro }}</p>
         <div class="actions">
           <a class="btn" href="{{ s.forms.book_today_url }}" target="_blank" rel="noopener">Book Today</a>
-          <a class="btn outline" href="tel:{{ s.contact.phone_link }}">Call {{ s.contact.phone_display }}</a>
+          <a class="btn outline" href="sms:{{ s.contact.phone_link }}">Text {{ s.contact.phone_display }}</a>
         </div>
       </div>
     </div>
@@ -411,7 +411,7 @@
           <dt>Address</dt>
           <dd>{{ s.contact.street }}<br>{{ s.contact.city_line }}</dd>
           <dt>Text or Call</dt>
-          <dd><a href="tel:{{ s.contact.phone_link }}">{{ s.contact.phone_display }}</a></dd>
+          <dd><a href="sms:{{ s.contact.phone_link }}">{{ s.contact.phone_display }}</a></dd>
           <dt>Email</dt>
           <dd><a href="mailto:{{ s.contact.email }}">{{ s.contact.email }}</a></dd>
           <dt>Follow us</dt>
