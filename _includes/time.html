@@ -1,0 +1,8 @@
+{%- comment -%} Turns a 24-hour time like 16:00 into 4 PM {%- endcomment -%}
+{%- assign parts = include.t | split: ":" -%}
+{%- assign hr = parts[0] | plus: 0 -%}
+{%- assign mn = parts[1] -%}
+{%- if hr >= 12 %}{% assign ampm = "PM" %}{% else %}{% assign ampm = "AM" %}{% endif -%}
+{%- if hr > 12 %}{% assign hr = hr | minus: 12 %}{% endif -%}
+{%- if hr == 0 %}{% assign hr = 12 %}{% endif -%}
+{{ hr }}{% if mn != "00" %}:{{ mn }}{% endif %} {{ ampm }}

@@ -11,6 +11,7 @@ content:
     format: yaml
     fields:
       - { name: business_name, label: Business name, type: string }
+      - { name: full_name, label: "Full business name, exactly as on the sign (use the same on every listing)", type: string }
       - { name: tagline, label: Tagline, type: string }
       - { name: hero_photo, label: Big photo at the top, type: image }
       - { name: hero_photo_alt, label: "Big photo description (for screen readers)", type: string }
@@ -68,6 +69,16 @@ content:
           - { name: title, label: Title, type: string }
           - { name: text, label: Review, type: text }
           - { name: name, label: "Reviewer's name", type: string }
+      - name: hours
+        label: "Opening hours (24-hour times like 10:00 and 16:00; leave both empty for closed days)"
+        type: object
+        list: true
+        fields:
+          - { name: day, label: Day, type: string }
+          - { name: open, label: Opens, type: string }
+          - { name: close, label: Closes, type: string }
+      - { name: hours_note, label: Line under the hours, type: string }
+      - { name: towns_served, label: Towns served, type: string, list: true }
       - name: contact
         label: Contact details
         type: object
@@ -79,3 +90,7 @@ content:
           - { name: email, label: Email, type: string }
           - { name: instagram, label: Instagram link, type: string }
           - { name: facebook, label: Facebook link, type: string }
+          - { name: google_maps, label: Google Maps listing link, type: string }
+          - { name: latitude, label: Latitude, type: number }
+          - { name: longitude, label: Longitude, type: number }
+          - { name: other_listings, label: "Other listing links (Yelp, Bing, Apple Maps, Nextdoor)", type: string, list: true }

@@ -2,6 +2,8 @@
 # Edit this in Pages CMS (app.pagescms.org), or by hand here.
 
 business_name: "Punky's Pawlor"
+# The full name, exactly as on the sign. Use the same name on Google, Bing, Apple, Yelp and every other listing.
+full_name: "Punky's Pawlor Grooming & Pet Studio"
 tagline: "Where Cuteness Meets Care!"
 hero_photo: "/images/studio.jpg"
 hero_photo_alt: "Inside the Punky's Pawlor studio: rainbow ceiling, purple floor and a green rug with our logo"
@@ -67,11 +69,36 @@ reviews:
     text: "My little one took to her immediately! Meredith understands different cuts and listens to her clients, she's very caring. My little one always comes back feeling and looking great after her visits 😊"
     name: "Jacquie B"
 
+hours:
+  - { day: "Monday", open: "", close: "" }
+  - { day: "Tuesday", open: "10:00", close: "16:00" }
+  - { day: "Wednesday", open: "", close: "" }
+  - { day: "Thursday", open: "10:00", close: "16:00" }
+  - { day: "Friday", open: "10:00", close: "16:00" }
+  - { day: "Saturday", open: "10:00", close: "14:00" }
+  - { day: "Sunday", open: "", close: "" }
+hours_note: "By appointment. We'll call or text to set your time."
+
+towns_served:
+  - "Annandale"
+  - "Clinton"
+  - "Lebanon"
+  - "High Bridge"
+  - "Whitehouse Station"
+  - "Califon"
+  - "Flemington"
+  - "Hunterdon County"
+
 contact:
-  street: "408 Cokesbury Rd."
+  street: "408 Cokesbury Rd"
   city_line: "Annandale, NJ 08801"
   phone_display: "(908) 229-2639"
   phone_link: "+19082292639"
   email: "punkyspawlor@gmail.com"
   instagram: "https://www.instagram.com/punkyspawlor"
   facebook: "https://www.facebook.com/share/dNPnJzsy8hrxKT1u/"
+  google_maps: "https://www.google.com/maps?cid=3223117861848670936"
+  latitude: 40.6823602
+  longitude: -74.8623864
+  # Add each new listing here (Yelp, Bing, Apple Maps, Nextdoor...) so search engines know they are all the same business.
+  other_listings: []
