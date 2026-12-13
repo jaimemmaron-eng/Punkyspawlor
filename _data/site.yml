@@ -69,14 +69,9 @@ reviews:
     text: "My little one took to her immediately! Meredith understands different cuts and listens to her clients, she's very caring. My little one always comes back feeling and looking great after her visits 😊"
     name: "Jacquie B"
 
-hours:
-  - { day: "Monday", open: "", close: "" }
-  - { day: "Tuesday", open: "10:00", close: "16:00" }
-  - { day: "Wednesday", open: "", close: "" }
-  - { day: "Thursday", open: "10:00", close: "16:00" }
-  - { day: "Friday", open: "10:00", close: "16:00" }
-  - { day: "Saturday", open: "10:00", close: "14:00" }
-  - { day: "Sunday", open: "", close: "" }
+# Opening hours. Leave this list empty ([]) to hide hours on the site.
+# To show them, add one line per day, like:  - { day: "Tuesday", open: "10:00", close: "16:00" }
+hours: []
 hours_note: "By appointment. We'll call or text to set your time."
 
 towns_served:
